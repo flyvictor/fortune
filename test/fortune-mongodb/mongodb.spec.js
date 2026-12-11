@@ -611,7 +611,7 @@ module.exports = function (options) {
           return adapter
             .findMany('person', {}, projection)
             .then(function (docs) {
-              Object.keys(docs[0]).length.should.equal(3);
+              Object.keys(docs[0]).length.should.equal(4);
               should.exist(docs[0].name);
               should.exist(docs[0].appearances);
               should.exist(docs[0].id);
@@ -620,8 +620,7 @@ module.exports = function (options) {
         it('should return all existing fields when no select is specified', function () {
           return adapter.findMany('person').then(function (docs) {
             docs.forEach(function (doc) {
-              let expected = 10;
-
+              let expected = 11;
               if (_.has(doc, '_internal')) expected++;
               if (_.has(doc, 'lastAccess')) expected++;
               const keysLen = Object.keys(doc).length;

@@ -73,7 +73,7 @@ module.exports = function (options) {
               .end(function (err, res) {
                 should.not.exist(err);
 
-                should.not.exist(res.body.people[0].links);
+                res.body.people[0].links.should.be.empty;
                 done();
               });
           });
@@ -109,7 +109,7 @@ module.exports = function (options) {
               .end(function (err, res) {
                 should.not.exist(err);
 
-                should.not.exist(res.body.people[0].links);
+                res.body.people[0].links.should.be.empty;
                 done();
               });
           });
@@ -585,8 +585,8 @@ module.exports = function (options) {
               .end(function (err, res) {
                 should.not.exist(err);
                 const body = JSON.parse(res.text);
-                should.not.exist(body.addresses[0].links);
-                should.not.exist(body.addresses[1].links);
+                body.addresses[0].links.should.be.empty;
+                body.addresses[1].links.should.be.empty;
                 done();
               });
           });
@@ -602,8 +602,8 @@ module.exports = function (options) {
               .end(function (err, res) {
                 should.not.exist(err);
                 const body = JSON.parse(res.text);
-                should.not.exist(body.people[0].links);
-                should.not.exist(body.people[1].links);
+                body.people[0].links.should.be.empty;
+                body.people[1].links.should.be.empty;
                 done();
               });
           });
@@ -619,7 +619,7 @@ module.exports = function (options) {
               .end(function (err, res) {
                 should.not.exist(err);
                 const body = JSON.parse(res.text);
-                should.not.exist(body.people[0].links);
+                body.people[0].links.should.be.empty;
                 done();
               });
           });

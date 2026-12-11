@@ -109,7 +109,7 @@ module.exports = function (options) {
             .end(function (error, response) {
               should.not.exist(error);
               const body = JSON.parse(response.text);
-              should.not.exist(body.people[0].links);
+              body.people[0].links.should.be.empty;
               resolve();
             });
         }).then(function () {
@@ -183,7 +183,7 @@ module.exports = function (options) {
             .end(function (error, response) {
               should.not.exist(error);
               const body = JSON.parse(response.text);
-              should.not.exist(body.pets[0].links);
+              body.pets[0].links.should.be.empty;
               resolve();
             });
         }).then(function () {
@@ -194,7 +194,7 @@ module.exports = function (options) {
             .end(function (error, response) {
               should.not.exist(error);
               const body = JSON.parse(response.text);
-              should.not.exist(body.people[0].links);
+              body.people[0].links.should.be.empty;
               done();
             });
         });
@@ -247,7 +247,7 @@ module.exports = function (options) {
             .end(function (error, response) {
               should.not.exist(error);
               const body = JSON.parse(response.text);
-              should.not.exist(body.people[0].links);
+              body.people[0].links.should.be.empty;
               resolve();
             });
         }).then(function () {
@@ -345,7 +345,7 @@ module.exports = function (options) {
             .end(function (error, response) {
               should.not.exist(error);
               const body = JSON.parse(response.text);
-              should.not.exist(body.people[0].links);
+              body.people[0].links.should.be.empty;
               resolve();
             });
         }).then(function () {
@@ -462,7 +462,7 @@ module.exports = function (options) {
                 const body = JSON.parse(res.text);
                 const first = _.find(body.people, { id: ids.people[0] });
                 const second = _.find(body.people, { id: ids.people[1] });
-                should.not.exist(first.links);
+                first.links.should.be.empty;
                 should.exist(second.links.cars);
                 second.links.cars[0].should.equal(ids.cars[0]);
                 done();

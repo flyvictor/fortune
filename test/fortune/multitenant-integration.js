@@ -127,7 +127,7 @@ module.exports = function (options) {
                 const tenantedResource = _.find(body.people, function (p) {
                   return p._tenantId;
                 });
-                should.not.exist(regularResoruce.links);
+                regularResoruce.links.should.be.empty;
                 tenantedResource.links.pets.length.should.equal(1);
                 done();
               });

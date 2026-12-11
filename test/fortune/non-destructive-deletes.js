@@ -241,7 +241,7 @@ module.exports = function (options) {
                   should.not.exist(err);
                   const body = JSON.parse(res.text);
                   body.addresses.forEach(function (address) {
-                    should.not.exist(address.links);
+                    address.links.should.be.empty;
                   });
                   done();
                 });
